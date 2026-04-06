@@ -1,0 +1,831 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prices - AIExecute Labsz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root,
+      [data-theme="dark"] {
+        --bg: #06080f;
+        --bg2: #080c1a;
+        --bg3: #0d1220;
+        --text: #f0f4ff;
+        --muted: rgba(240, 244, 255, 0.52);
+        --blue: #00d4ff;
+        --purple: #7b61ff;
+        --border: rgba(0, 212, 255, 0.14);
+        --card: rgba(10, 15, 35, 0.86);
+        --nav-bg: rgba(6, 8, 15, 0.9);
+      }
+      [data-theme="light"] {
+        --bg: #f0f5ff;
+        --bg2: #e8efff;
+        --bg3: #dce8ff;
+        --text: #0a1020;
+        --muted: rgba(10, 16, 32, 0.58);
+        --blue: #0095cc;
+        --purple: #5b3fdf;
+        --border: rgba(0, 149, 204, 0.18);
+        --card: rgba(255, 255, 255, 0.78);
+        --nav-bg: rgba(240, 245, 255, 0.92);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      h1,
+      h2,
+      h3,
+      .logo-text,
+      .btn,
+      .plan-title,
+      .price {
+        font-family: "Outfit", sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 28px;
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .logo img {
+        width: 34px;
+        height: 34px;
+      }
+      .logo-text {
+        font-size: 0.92rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, var(--blue), var(--purple));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 18px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .nav-links a.active,
+      .nav-links a:hover {
+        color: var(--blue);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .theme-btn {
+        width: 44px;
+        height: 24px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .btn {
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .btn-primary {
+        background: var(--blue);
+        color: #001018;
+      }
+      .hero {
+        padding: 80px 24px 40px;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 15% 5%,
+            rgba(0, 212, 255, 0.1),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 85% 90%,
+            rgba(123, 97, 255, 0.09),
+            transparent 40%
+          );
+      }
+      .label {
+        color: var(--blue);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        margin-top: 10px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        line-height: 1.08;
+      }
+      .hero p {
+        margin: 14px auto 0;
+        max-width: 720px;
+        color: var(--muted);
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px 70px;
+      }
+      .plans {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .plan {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .plan.featured {
+        border-color: rgba(0, 212, 255, 0.34);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      }
+      .plan-badge {
+        display: inline-block;
+        margin-bottom: 8px;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #001018;
+        background: var(--blue);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+      .plan-title {
+        font-size: 1.28rem;
+        font-weight: 800;
+      }
+      .price {
+        margin-top: 8px;
+        font-size: 2rem;
+        font-weight: 800;
+      }
+      .plan-sub {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .plan-desc {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .plan ul {
+        margin-top: 14px;
+        list-style: none;
+      }
+      .plan li {
+        margin: 7px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .plan li::before {
+        content: "? ";
+        color: var(--blue);
+        font-weight: 800;
+      }
+      .plan .btn {
+        margin-top: 14px;
+      }
+      .faq {
+        margin-top: 34px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .faq h2 {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+      .faq p {
+        color: var(--muted);
+      }
+      .faq-list {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .faq-q {
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        padding: 14px;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .faq-a {
+        display: none;
+        padding: 0 14px 14px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .faq-item.open .faq-a {
+        display: block;
+      }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding: 28px 24px 36px;
+        background: var(--bg2);
+      }
+      .foot-grid {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 20px;
+      }
+      .foot-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .foot-links {
+        list-style: none;
+      }
+      .foot-links li {
+        margin: 6px 0;
+      }
+      .foot-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .foot-links a:hover {
+        color: var(--blue);
+      }
+      .copyright {
+        max-width: 1180px;
+        margin: 16px auto 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      @media (max-width: 960px) {
+        nav {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .nav-links {
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .foot-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Shared navbar + footer (site-wide) */
+      .site-navx {
+        position: relative;
+        z-index: 40;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 12, 22, 0.95),
+          rgba(4, 10, 18, 0.92)
+        );
+        border-bottom: 1px solid rgba(0, 191, 255, 0.16);
+      }
+      .site-navx-inner {
+        width: min(100% - 2rem, 1240px);
+        margin: 0 auto;
+        min-height: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .site-brandx {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .site-markx {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: 1px solid rgba(0, 191, 255, 0.35);
+        background: linear-gradient(140deg, #13243e, #081321);
+        color: #00d4ff;
+        font-size: 0.8rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .site-logox {
+        font-family: "Outfit", "Sora", sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #e9f3ff;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .site-menux {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 28px);
+      }
+      .site-menux a {
+        text-decoration: none;
+        color: rgba(233, 243, 255, 0.72);
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+      }
+      .site-menux a:hover,
+      .site-menux a.current {
+        color: #15c8ff;
+      }
+      .site-ctax {
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 12px 28px;
+        background: linear-gradient(90deg, #00d4ff, #27b7ff);
+        color: #04131f;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        font-size: 1rem;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .site-ctax:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 26px rgba(0, 191, 255, 0.35);
+      }
+
+      .site-footerx {
+        background: #030812;
+        border-top: 1px solid rgba(0, 191, 255, 0.16);
+        padding: 46px 0 0;
+      }
+      .site-footerx-inner {
+        width: min(100% - 2rem, 1240px);
+        margin: 0 auto;
+      }
+      .site-footerx-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.2fr 1.1fr;
+        gap: 24px;
+        padding-bottom: 34px;
+      }
+      .site-footerx h4 {
+        color: #f2f8ff;
+        font-family: "Outfit", "Sora", sans-serif;
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+      }
+      .site-footerx p,
+      .site-footerx a,
+      .site-footerx li {
+        color: rgba(242, 248, 255, 0.68);
+        text-decoration: none;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        list-style: none;
+      }
+      .site-footerx a:hover {
+        color: #17c8ff;
+      }
+      .site-footerx-bottom {
+        border-top: 1px solid rgba(0, 191, 255, 0.16);
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .site-footerx-legal {
+        display: inline-flex;
+        gap: 22px;
+      }
+
+      @media (max-width: 920px) {
+        .site-navx-inner {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 12px 0;
+        }
+        .site-footerx-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .site-menux {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .site-footerx-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Shared navbar + footer (site-wide) */
+      .site-navx {
+        position: relative;
+        z-index: 40;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 12, 22, 0.95),
+          rgba(4, 10, 18, 0.92)
+        );
+        border-bottom: 1px solid rgba(0, 191, 255, 0.16);
+      }
+      .site-navx-inner {
+        width: min(100% - 2rem, 1240px);
+        margin: 0 auto;
+        min-height: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .site-brandx {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .site-markx {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: 1px solid rgba(0, 191, 255, 0.35);
+        background: linear-gradient(140deg, #13243e, #081321);
+        color: #00d4ff;
+        font-size: 0.8rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .site-logox {
+        font-family: "Outfit", "Sora", sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #e9f3ff;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .site-menux {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 2vw, 28px);
+      }
+      .site-menux a {
+        text-decoration: none;
+        color: rgba(233, 243, 255, 0.72);
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+      }
+      .site-menux a:hover,
+      .site-menux a.current {
+        color: #15c8ff;
+      }
+      .site-ctax {
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 12px 28px;
+        background: linear-gradient(90deg, #00d4ff, #27b7ff);
+        color: #04131f;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        font-size: 1rem;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .site-ctax:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 26px rgba(0, 191, 255, 0.35);
+      }
+
+      .site-footerx {
+        background: #030812;
+        border-top: 1px solid rgba(0, 191, 255, 0.16);
+        padding: 46px 0 0;
+      }
+      .site-footerx-inner {
+        width: min(100% - 2rem, 1240px);
+        margin: 0 auto;
+      }
+      .site-footerx-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1.2fr 1.1fr;
+        gap: 24px;
+        padding-bottom: 34px;
+      }
+      .site-footerx h4 {
+        color: #f2f8ff;
+        font-family: "Outfit", "Sora", sans-serif;
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+      }
+      .site-footerx p,
+      .site-footerx a,
+      .site-footerx li {
+        color: rgba(242, 248, 255, 0.68);
+        text-decoration: none;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        list-style: none;
+      }
+      .site-footerx a:hover {
+        color: #17c8ff;
+      }
+      .site-footerx-bottom {
+        border-top: 1px solid rgba(0, 191, 255, 0.16);
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .site-footerx-legal {
+        display: inline-flex;
+        gap: 22px;
+      }
+
+      @media (max-width: 920px) {
+        .site-navx-inner {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 12px 0;
+        }
+        .site-footerx-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .site-menux {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .site-footerx-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-navx">
+      <div class="site-navx-inner">
+        <a href="aiexecute-labsz (10).html" class="site-brandx">
+          <span class="site-markx">AX</span>
+          <span class="site-logox">AIEXECUTE LABSZ</span>
+        </a>
+        <ul class="site-menux">
+          <li><a href="about.html" class="site-linkx">About</a></li>
+          <li><a href="Ecosystem.html" class="site-linkx">Ecosystem</a></li>
+          <li><a href="Services.html" class="site-linkx">Services</a></li>
+          <li><a href="Prices.html" class="site-linkx current">FAQ</a></li>
+          <li><a href="Contact.html" class="site-linkx">Contact</a></li>
+        </ul>
+        <a href="Contact.html" class="site-ctax">Book Consultation</a>
+      </div>
+    </header>
+
+    <header class="hero">
+      <div class="label">Packages</div>
+      <h1>Custom-Built For Every Stage Of Growth</h1>
+      <p>
+        You do not buy a fixed plan. You get a custom AI execution system
+        tailored to your market, growth stage, and business goals.
+      </p>
+    </header>
+
+    <main class="wrap">
+      <section class="plans">
+        <article class="plan">
+          <div class="plan-title">Starter</div>
+          <div class="price">Custom</div>
+          <div class="plan-sub">Single Service</div>
+          <p class="plan-desc">
+            Start with one high-impact service and scale when you are ready.
+          </p>
+          <ul>
+            <li>Any one service from our ecosystem</li>
+            <li>Dedicated specialist assigned</li>
+            <li>Defined timeline and deliverables</li>
+            <li>Kickoff strategy call</li>
+          </ul>
+          <a href="Contact.html" class="btn btn-primary">Book Consultation</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-badge">Recommended</span>
+          <div class="plan-title">Full Ecosystem</div>
+          <div class="price">Custom</div>
+          <div class="plan-sub">Tech + Marketing + Strategy</div>
+          <p class="plan-desc">
+            One unified partner across all divisions for complete business
+            execution.
+          </p>
+          <ul>
+            <li>All 20 services across 3 divisions</li>
+            <li>Dedicated account manager</li>
+            <li>AI roadmap and growth strategy</li>
+            <li>Monthly business reviews</li>
+          </ul>
+          <a href="Contact.html" class="btn btn-primary">Book Consultation</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan-title">Enterprise</div>
+          <div class="price">Let's Talk</div>
+          <div class="plan-sub">Custom Build</div>
+          <p class="plan-desc">
+            For enterprises needing deeply integrated AI systems and execution
+            teams.
+          </p>
+          <ul>
+            <li>Custom architecture and deployment</li>
+            <li>Priority SLA and support</li>
+            <li>White-label options</li>
+            <li>Quarterly strategic reviews</li>
+          </ul>
+          <a href="Contact.html" class="btn btn-primary">Contact Us</a>
+        </article>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <p>Still have questions? Contact us at aiexecute.labsz@gmail.com</p>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">What makes AIExecute Labsz different?</button>
+            <div class="faq-a">
+              We combine AI Technology, Growth Marketing, and Strategy into one
+              execution system.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Can I start with one service only?</button>
+            <div class="faq-a">
+              Yes. You can start with one service and expand to a full ecosystem
+              later.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">How is pricing decided?</button>
+            <div class="faq-a">
+              Pricing is custom based on scope, goals, market size, and
+              execution timeline.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="site-footerx">
+      <div class="site-footerx-inner">
+        <div class="site-footerx-grid">
+          <div>
+            <h4>AIEXECUTE LABSZ</h4>
+            <p>
+              One Partner, One AI System, Zero Chaos. Innovation-driven
+              execution for Technology, Marketing and Strategy.
+            </p>
+            <p><a href="https://www.aiexecute.in">www.aiexecute.in</a></p>
+          </div>
+          <div>
+            <h4>Divisions</h4>
+            <ul>
+              <li>@techoniverse</li>
+              <li>@growiaa_marketingg</li>
+              <li>@iykyg_solutionz</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li>AI/ML Development</li>
+              <li>Website & App Dev</li>
+              <li>Workflow Automation</li>
+              <li>Social Media Marketing</li>
+              <li>Performance Marketing</li>
+              <li>Strategy & Audits</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <a href="mailto:hello@aiexecutelabsz.com"
+                  >hello@aiexecutelabsz.com</a
+                >
+              </li>
+              <li>
+                <a href="mailto:aiexecute.labsz@gmail.com"
+                  >aiexecute.labsz@gmail.com</a
+                >
+              </li>
+              <li><a href="tel:+917021152325">+91 70211 52325</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">YouTube</a></li>
+              <li><a href="#">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footerx-bottom">
+          <p>© 2025 AIExecute Labsz · www.aiexecute.in</p>
+          <div class="site-footerx-legal">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const faqButtons = document.querySelectorAll(".faq-q");
+      faqButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const item = button.closest(".faq-item");
+          item.classList.toggle("open");
+        });
+      });
+
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("aiex_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.setAttribute("data-theme", savedTheme);
+      }
+      toggle.addEventListener("click", () => {
+        const next =
+          root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("aiex_theme", next);
+      });
+    </script>
+  </body>
+</html>
